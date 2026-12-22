@@ -1,21 +1,77 @@
-.metadata-container {
-  .metadata-property[data-property-type="text"] {
-    .metadata-property-key {
-      background-color: darkred;
+.markdown-source-view.mod-cm6.is-readable-line-width {
+  .metadata-properties-title {
+    display: none !important;
+  }
+  .cm-sizer {
+    & > .metadata-container.is-collapsed {
+      margin-bottom: 1.8em;
     }
-    .metadata-property-value {
-      background-color: brown;
-      .metadata-link {
-        .metadata-link-inner.external-link {
-          color: var(--link-color);
+    & > .metadata-container {
+      width: var(--file-line-width) !important;
+    }
+  }
+}
+
+.metadata-container {
+  // .metadata-property {
+  //   .metadata-property-key[data-property-type="text"] {
+  //     // background-color: darkred;
+  //   }
+  //   .metadata-property-value {
+  //     // background-color: brown;
+
+  //     .metadata-link-inner.internal-link {
+  //       white-space: pre-wrap !important;
+  //     }
+  //     .metadata-link {
+  //       .metadata-link-inner.external-link {
+  //         color: var(--link-color);
+  //       }
+  //     }
+  //   }
+  // }
+  // .metadata-link-flair {
+  //   background-color: blue;
+  // }
+  .metadata-properties {
+    .metadata-property {
+      .metadata-property-value {
+        .metadata-link-inner {
+          // width: fit-content !important;
+          border-radius: 0 0 5px 5px;
+          padding-left: 0.5em;
+
+          // max-width: unset;
+          line-height: 1.5em; // each line * 2 = 3 + .1em top and bottom = ...
+          max-height: 4.7em !important; // 3.2 em
+          white-space: pre-wrap;
+          // display: block; // https://caniuse.com/?search=webkit-box all browsersuse webkit-box
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          line-clamp: 3;
+          overflow: hidden;
+          -webkit-box-orient: vertical;
+          text-overflow: ellipsis;
         }
       }
     }
   }
-  .metadata-link-flair {
-    background-color: blue;
+
+  .metadata-properties {
+    .metadata-property[data-property-key="template_source"] {
+      .metadata-property-value {
+        .metadata-link-inner.internal-link {
+          width: fit-content;
+          white-space: pre-wrap;
+          border-radius: 0 0 5px 5px;
+          padding-left: 0.5em;
+        }
+      }
+    }
   }
-  .metadata-property[data-property-key="PROJECT_PARENT"] {
+
+  // TODO: Fix ui so that it makes the internal link background dark red for projects parent fields.
+  .metadata-property[data-property-key="project_parent"] {
     .metadata-link {
       display: flex;
 

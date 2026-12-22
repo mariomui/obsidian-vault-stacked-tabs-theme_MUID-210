@@ -10,3 +10,9 @@
     }
   }
 }
+
+/* Parent container of button rows */
+// fix bug where the actions are centers.
+.nav-buttons-container {
+  // justify-content: flex-start;
+}

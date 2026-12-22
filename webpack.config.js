@@ -76,6 +76,11 @@ const config = {
         exclude: /node_modules/,
         type: "asset",
       },
+      {
+        test: /tab-stacks.css$/i,
+        exclude: /node_modules/,
+        type: "asset",
+      },
     ],
   },
   optimization: {

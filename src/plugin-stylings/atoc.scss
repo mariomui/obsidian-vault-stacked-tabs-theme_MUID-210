@@ -7,7 +7,9 @@
 
 .markdown-rendered {
   // MUID-289 Abstract APIS
-  .block-language-toc:has(> p a[data-href=",aka-MUID-289-macro"]) {
+  // .block-language-toc:has(> p a[data-href*=",aka-MUID-289-macro"]),
+  // .block-language-toc:has(> p a[data-href*=",aka-MUID-286-macro"])
+  .block-language-toc {
     border: 0.2em solid shared.$accent;
     border-left-color: shared.$altListItemColor;
     border-right-color: shared.$altListItemColor;
@@ -34,13 +36,14 @@
       li {
         @each $key, $item in shared.$hrefToEmojiMap {
           &:has(a.internal-link[data-href^="#{$key}"]) {
+            @debug "key: #{$key}, item: #{$item}";
             @if ($key == "#Abstract") {
               display: none;
             }
             &:before {
-              content: "#{$item}";
+              content: "#{$item} • ";
               white-space: nowrap;
-              left: -1em;
+              left: -2.3ch;
               position: absolute;
             }
           }
@@ -49,7 +52,7 @@
 
       & > li {
         display: grid;
-        grid-template-columns: 8% 92%;
+        grid-template-columns: 2% 92%;
         // grid-template-columns: 5% minmax(0, 1fr);
 
         min-width: 0;
@@ -65,7 +68,7 @@
           justify-self: start;
           display: block;
           min-width: 0;
-          overflow: hidden;
+          // overflow: hidden;
           white-space: nowrap;
           text-overflow: ellipsis;
           max-width: 100%;
@@ -75,7 +78,8 @@
   }
 
   //  MUID-148 TOC up top
-  .block-language-toc:has(> p a[data-href=",aka-MUID-148-macro"]) {
+  // .block-language-toc:has(> p a[data-href*=",aka-MUID-148-macro"])
+  .block-language-toc {
     border: 0.1em solid shared.$embedBorderColor;
     border-left-style: dashed;
     display: flex;
@@ -158,7 +162,7 @@
           justify-self: start;
           display: block;
           min-width: 0;
-          overflow: hidden;
+          // overflow: hidden;
           white-space: nowrap;
           text-overflow: ellipsis;
           // max-width: clamp(10ch, 18vw, 20ch);

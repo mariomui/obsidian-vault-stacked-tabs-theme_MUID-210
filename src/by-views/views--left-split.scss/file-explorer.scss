@@ -135,7 +135,14 @@ $activeFileTitleColor: shared.$material-color-orange-600;
           }
         }
       }
-      .workspace-tab-header:not([data-type="markdown"]) {
+
+      // the workspace-tab-header class below not only control the styling of file explorer icons as well as tabs on the second window.
+      // the not psuedo-element used below will not style these tabs: audio files, markdownf iles or loading files
+      .workspace-tab-header:not(
+        [data-type="markdown"],
+        [data-type="mx-file"],
+        [data-type="empty"]
+      ) {
         // 👆 is every child element;
         .workspace-tab-header-inner {
           .workspace-tab-header-inner-icon > svg.svg-icon {

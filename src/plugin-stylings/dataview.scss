@@ -54,6 +54,8 @@
       }
     }
   }
+
+  // ## link color for dataviewjs
   .cm-preview-code-block.cm-embed-block.markdown-rendered {
     .block-language-dataviewjs {
       @extend %dataview-container;
@@ -161,6 +163,35 @@
           }
         }
       }
+    }
+  }
+}
+
+// # dataview-inline
+
+.dataview-inline {
+  em {
+    a[href].internal-link {
+      color: #{shared.$altLinkColor} !important;
+    }
+  }
+}
+
+span.dataview-inline {
+  @media (hover: hover) {
+    a:hover {
+      --link-color-hover: #{shared.$hoverLinkColor} !important;
+      // color: var(--link-color-hover);
+      // text-decoration-line: var(--link-decoration-hover);
+    }
+  }
+}
+span.dataview-inline {
+  @media (hover: hover) {
+    a:hover {
+      --link-color-hover: #{shared.$hoverLinkColor} !important;
+      // color: var(--link-color-hover);
+      // text-decoration-line: var(--link-decoration-hover);
     }
   }
 }

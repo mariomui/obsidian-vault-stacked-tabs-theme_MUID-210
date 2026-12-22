@@ -88,8 +88,8 @@
     div.HyperMD-list-line:has(span.cm-hmd-internal-link):nth-child(even) {
       span.cm-hmd-internal-link > a.cm-underline {
         // unresolved links are not direct children of internal link
-
-        color: shared.$material-color-light-blue-a400;
+        color: shared.$altLinkColor;
+        // color: shared.$material-color-light-blue-a400;
       }
     }
   }

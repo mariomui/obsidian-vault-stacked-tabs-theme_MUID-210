@@ -20,7 +20,6 @@ $secondaryAlt: raw-colors.$material-color-orange-700;
 $embedBorderColor: #{$secondary};
 $borderColor: raw-colors.$material-color-deep-orange;
 // ## links
-$embedPrimaryLinkColor: raw-colors.$material-color-orange-700;
 
 // # List items with light font
 $primary: raw-colors.$tertiary-blue;
@@ -39,6 +38,8 @@ $calloutAlt: raw-colors.$material-color-blue-900;
 $bookSource: raw-colors.$material-color-indigo-900;
 
 // # LINKS
+$hoverLinkColor: MAT_COLORS.$material-color-orange-300;
+$embedPrimaryLinkColor: raw-colors.$material-color-orange-700;
 $altLinkColor: MAT_COLORS.$material-color-light-blue-a400;
 $unresolvedLinkColor: #c6baad;
 
@@ -69,6 +70,9 @@ $colorsMap: (
 // Eventually switch over to controlling css variables with scss
 body {
   --italic-color: #{$italicColor} !important;
+  // --accent-h: 171;
+  // --accent-s: 47%;
+  // --accent-l: 79%;
 }
 @function shift-color($color) {
   @return color.mix(#fff, $color, $weight: 80%);
